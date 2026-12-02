@@ -11,12 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Optional Google Drive sync of the workspaces between computers and Chromium-based browsers, enabled from the settings. Additions, edits, deletions and ordering are synced in both
   ways. Workspaces are stored in the private `appDataFolder` of the user's Drive. Theme, language and the default search engine stay local. Enabling it on a Drive that already
-  holds
-  workspaces asks whether to replace or merge, and keeps a restorable copy of the previous configuration. Nothing changes for users who do not enable it.
+  holds workspaces asks whether to replace or merge, and keeps a restorable copy of the previous configuration. Nothing changes for users who do not enable it.
 - The `identity` permission, optional and requested only when enabling the sync.
 
 ### Changed
 
+- The workspaces description in the settings now mentions the Google Drive sync instead of saying workspaces are never synced.
 - Open new-tab pages now follow configuration changes written by another page.
 
 ### Fixed

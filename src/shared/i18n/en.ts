@@ -14,7 +14,7 @@ export default {
     name: 'Workspace name',
     namePlaceholder: 'New workspace name',
     storageInfo:
-      "Your workspaces are saved automatically in this browser, in the extension's local storage (on this device only, not synced between browsers or computers). They can be lost if you uninstall the extension, clear its data or the browser data, or delete the browser profile. Backing up your workspaces to a JSON file gives you a copy you can restore or import later, or move to another browser.",
+      "Your workspaces are saved automatically in the extension's local storage in this browser. To get them on your other computers and browsers, turn on Google Drive sync below. Without it, they can be lost if you uninstall the extension, clear its data or the browser data, or delete the profile. A JSON export remains useful as a copy to restore or import later.",
     add: 'Add workspace',
     backup: 'Backup workspace',
     import: 'Import workspace',

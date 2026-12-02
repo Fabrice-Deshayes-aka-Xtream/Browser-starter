@@ -7,7 +7,7 @@ Si je te demande de liver la version x.y.z, tu dois :
 - mettre à jour les dépendances (cf. skill dédiée update-dependencies)
 - mettre à jour la version du package.json
 - mettre à jour le CHANGELOG.md en remplaçant [Unreleased] par [x.y.z] - yyyy-mm-dd (avec yyyy-mm-dd la date du jour)
-- lancer une npm install (pour mettre à jour le package-lock.json)
+- lancer un npm install (pour mettre à jour le package-lock.json)
 - lancer les tests (y compris playwright), le lint et le type-check pour vérifier que tout va bien
 - lancer une npm run build:extension (pour rebuild l'extension)
 - Si tout se passe bien :

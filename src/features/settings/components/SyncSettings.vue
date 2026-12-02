@@ -42,6 +42,8 @@ function choose(mode: EnableMode) {
 }
 
 function cancelChoice() {
+  // The dialog also emits `close` after a replace/merge choice: it must not sign out then.
+  if (!choosing.value) return
   choosing.value = false
   void run(() => sync.cancelConnect())
 }

@@ -14,7 +14,7 @@ export default {
     name: "Nom de l'espace de travail",
     namePlaceholder: 'Nom du nouvel espace de travail',
     storageInfo:
-      "Vos espaces de travail sont enregistrés automatiquement dans ce navigateur, dans le stockage local de l'extension (uniquement sur cet appareil, sans synchronisation entre navigateurs ou ordinateurs). Ils peuvent être perdus si vous désinstallez l'extension, effacez ses données ou celles du navigateur, ou supprimez le profil du navigateur. Sauvegarder vos espaces de travail dans un fichier JSON vous donne une copie à restaurer ou importer plus tard, ou à transférer vers un autre navigateur.",
+      "Vos espaces de travail sont enregistrés automatiquement dans le stockage local de l'extension, sur ce navigateur. Pour les retrouver sur vos autres ordinateurs et navigateurs, activez la synchronisation Google Drive ci-dessous. Sans elle, ils peuvent être perdus si vous désinstallez l'extension, effacez ses données ou celles du navigateur, ou supprimez le profil. Un export JSON reste utile comme copie à restaurer ou à importer plus tard.",
     add: 'Ajouter un espace de travail',
     backup: "Sauvegarder l'espace de travail",
     import: 'Importer un espace de travail',
