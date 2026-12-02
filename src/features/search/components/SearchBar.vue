@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { onClickOutside } from '@vueuse/core'
+import {onMounted, ref} from 'vue'
+import {onClickOutside} from '@vueuse/core'
 import BaseDialog from '@/shared/components/BaseDialog.vue'
-import { useEditMode } from '@/shared/composables/useEditMode'
-import { runSearch } from '../engines'
-import { useSearchEngines } from '../useSearchEngines'
+import {useEditMode} from '@/shared/composables/useEditMode'
+import {runSearch} from '../engines'
+import {useSearchEngines} from '../useSearchEngines'
 import EngineIcon from './EngineIcon.vue'
 import EngineListEditor from './EngineListEditor.vue'
 import EngineMenu from './EngineMenu.vue'
@@ -85,7 +85,9 @@ function onSubmit() {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  width: min(42rem, 90vw);
+  width: 100%;
+  max-width: 42rem;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0.4rem 0.75rem;
   border-radius: 999px;

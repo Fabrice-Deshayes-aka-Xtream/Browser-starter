@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useConfigStore } from '@/core/stores/configStore'
+import {useConfigStore} from '@/core/stores/configStore'
 
 const store = useConfigStore()
 </script>
@@ -25,7 +25,7 @@ const store = useConfigStore()
   left: 1rem;
   z-index: 5;
   height: 2.4rem;
-  max-width: 12rem;
+  max-width: 6.5rem;
   border: 0;
   border-radius: 1.2rem;
   background-color: var(--surface);

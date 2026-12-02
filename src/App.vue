@@ -65,7 +65,8 @@ watch(
 
 <style scoped>
 .top {
-  padding: 1.5rem 1rem 1.75rem;
+  /* Reserve room for the fixed workspace/about/settings buttons so they never overlap the search bar */
+  padding: 1.5rem 7.5rem 1.75rem;
 }
 
 .app {

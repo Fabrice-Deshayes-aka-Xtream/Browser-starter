@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Open new-tab pages now follow configuration changes written by another page.
 
+### Fixed
+
+- The search bar now shrinks on narrow windows so it never overlaps the workspace, info and settings buttons.
+
 ## [1.3.6] - 2026-11-28
 
 ### Changed
