@@ -3,33 +3,33 @@
 A customizable start page / new tab for your browser: a multi-engine search bar and a free-form layout of columns and blocks.
 Compatible with chromium-based browsers (Chrome, Edge, Vivaldi, Brave...).
 Everything is stored locally; no account, no server, no ads.
+Sync between computers is optional and uses your own Google Drive account.
 Open source, MIT license. See [PRIVACY.md](PRIVACY.md) for details.
 
 ## Features
 
-- **Search bar** – multi-engine search bar. Default is the one defined in your browser configuration. Changing search engine in Browser Starter will not change your browser 
-  default engine configuration. 
-- **Customizable layout** – any number of columns (1–8), resizable widths, blocks you can reorder, move between columns. View mode by default, edit mode on demand.
-- **Blocks**
-  - *Bookmarks*: titled groups of links, automatic favicon or your own uploaded icon, drag to reorder.
-  - *Weather*: current conditions and forecast for a city ([Open-Meteo](https://open-meteo.com/), no API key). Optional (block settings): use the browser position (asks for
+- Search bar:  multi-engine search bar. Default is the one defined in your browser configuration. Changing search engine in Browser Starter will not change your browser
+  default engine configuration.
+- Customizable layout: any number of columns (1–8), resizable widths, blocks you can reorder, move between columns. View mode by default, edit mode on demand.
+- Blocks
+    - Bookmarks: titled groups of links, automatic favicon or your own uploaded icon, drag to reorder.
+    - Weather: current conditions and forecast for a city ([Open-Meteo](https://open-meteo.com/), no API key). Optional (block settings): use the browser position (asks for
     permission; the place is
     named with [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/), the chosen city being the fallback), rain in the next hour (4 × 15 min grid, colored by intensity)
     and sunrise/sunset (as a sentence)
     with the moon phase.
-  - *News*: mix several RSS/Atom feeds of your choice in a single merged view, choose how many items to display, with thumbnails, favicons or nothing. Add feeds from predefined
+    - News: mix several RSS/Atom feeds of your choice in a single merged view, choose how many items to display, with thumbnails, favicons or nothing. Add feeds from predefined
     lists per language (French, English) grouped by category (news, science, technology, business, sports, culture), or add a custom feed by URL and name.
-  - *Today*: the date, the local time and optional extra clocks for other time zones, and the next events of one or several iCal calendars (custom URLs, optional name) merged
+    - Today: the date, the local time and optional extra clocks for other time zones, and the next events of one or several iCal calendars (custom URLs, optional name) merged
     together, with an optional emoji per event. Each part can be toggled, and the number of events is configurable.
-- **Workspaces** – create as many workspaces as you like, each with its own layout and blocks, e.g. one start page for home and another for work.
-- **Backup** – export/import each workspace as JSON.
-- **Google Drive sync** (optional, off by default) – keep your workspaces identical on all your computers and Chromium-based browsers (Chrome, Edge, Brave, Vivaldi...). Enable it
-  in the
-  settings and sign in with Google; the extension never sees your password. Workspaces are stored as small JSON files in a hidden folder of your own Drive (`appDataFolder`)
+- Workspaces: create as many workspaces as you like, each with its own layout and blocks, e.g. one start page for home and another for work.
+- Backup: export/import each workspace as JSON.
+- Google Drive sync (optional, off by default): keep your workspaces identical on all your computers and Chromium-based browsers (Chrome, Edge, Brave, Vivaldi...). Enable it
+  in the settings and sign in with Google; the extension never sees your password. Workspaces are stored as small JSON files in a hidden folder of your own Drive (`appDataFolder`)
   that only this extension can access. Additions, edits, deletions and ordering are synced in both ways (the most recent edit of a workspace wins). When Drive already holds
   workspaces, you choose to replace your local ones (a copy is kept so you can restore it) or to merge both. The theme, the language and the default search engine stay local to
   each browser.
-- **Local cache** – to speed up the page display, avoid useless requests and allow offline display, all data coming from the internet (RSS feeds, weather, calendar...) is cached
+- Local cache: to speed up the page display, avoid useless requests and allow offline display, all data coming from the internet (RSS feeds, weather, calendar...) is cached
   locally until its next refresh.
 - Light, dark or automatic theme; English and French.
 

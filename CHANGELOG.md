@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.4.0] - 2026-12-02
 
 ### Added
 
@@ -18,6 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The workspaces description in the settings now mentions the Google Drive sync instead of saying workspaces are never synced.
 - Open new-tab pages now follow configuration changes written by another page.
+- Updated dependencies:
+    - `simple-icons` 16.38.1 → 16.39.0
+    - `tldts` 7.6.2 → 7.6.4
+    - `vue-i18n` 11.4.24 → 11.4.25
+    - `@playwright/test` 1.65.1 → 1.65.2 (dev)
+    - `@vitejs/plugin-vue` 6.0.11 → 6.1.1 (dev)
+    - `eslint-plugin-oxlint` 1.95.0 → 1.96.0 (dev)
+    - `eslint-plugin-vue` 10.12.1 → 10.13.0 (dev)
+    - `oxlint` 1.95.0 → 1.96.0 (dev)
+    - `vite` 8.4.0 → 8.4.1 (dev)
+    - `vue-eslint-parser` 10.4.2 → 10.5.1 (dev)
 
 ### Fixed
 
