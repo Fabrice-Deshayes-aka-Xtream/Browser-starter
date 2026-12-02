@@ -23,6 +23,12 @@ Open source, MIT license. See [PRIVACY.md](PRIVACY.md) for details.
     together, with an optional emoji per event. Each part can be toggled, and the number of events is configurable.
 - **Workspaces** – create as many workspaces as you like, each with its own layout and blocks, e.g. one start page for home and another for work.
 - **Backup** – export/import each workspace as JSON.
+- **Google Drive sync** (optional, off by default) – keep your workspaces identical on all your computers and Chromium-based browsers (Chrome, Edge, Brave, Vivaldi...). Enable it
+  in the
+  settings and sign in with Google; the extension never sees your password. Workspaces are stored as small JSON files in a hidden folder of your own Drive (`appDataFolder`)
+  that only this extension can access. Additions, edits, deletions and ordering are synced in both ways (the most recent edit of a workspace wins). When Drive already holds
+  workspaces, you choose to replace your local ones (a copy is kept so you can restore it) or to merge both. The theme, the language and the default search engine stay local to
+  each browser.
 - **Local cache** – to speed up the page display, avoid useless requests and allow offline display, all data coming from the internet (RSS feeds, weather, calendar...) is cached
   locally until its next refresh.
 - Light, dark or automatic theme; English and French.
@@ -79,6 +85,19 @@ npm run build:extension
 ```
 
 Requires Node.js `>=26.13.0` (see `.nvmrc`). See [CONTRIBUTING.md](CONTRIBUTING.md) and [PRIVACY.md](PRIVACY.md).
+
+### Google Drive sync setup
+
+The sync needs a Google OAuth client, which is not part of the repository:
+
+1. In Google Cloud Console, create a project, enable the *Google Drive API* and configure the OAuth consent screen (scopes `drive.appdata` and `userinfo.email`). Publish it
+   to *production*, otherwise authorizations expire after 7 days.
+2. Create an OAuth client ID of type *Web application* with the redirect URI `https://gfpegkndcoedekkajopjapemhipgfbmc.chromiumapp.org/` (`chrome.identity.getRedirectURL()`).
+   The manifest pins the extension ID with a `key`, so it is the same in every Chromium browser when the extension is loaded from the build folder. The Chrome Web Store assigns its
+   own ID (or reuses the `key` if you take the public key from the store dashboard); add its redirect URI too.
+3. Provide the client ID at build time, e.g. in `.env.local`: `VITE_GOOGLE_CLIENT_ID=<client-id>.apps.googleusercontent.com`.
+
+Without a client ID the settings show that sync is unavailable. The `identity` permission is optional and only requested when a user enables the sync.
 
 ## Stack
 

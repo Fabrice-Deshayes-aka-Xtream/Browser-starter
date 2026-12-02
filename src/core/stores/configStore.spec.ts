@@ -1,9 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createPinia, setActivePinia } from 'pinia'
-import { createDefaultWorkspace } from '../config/defaults'
-import { CONFIG_VERSION } from '../config/schema'
-import { ConfigImportError, serializeConfig } from '../config/serialization'
-import { useConfigStore } from './configStore'
+import {beforeEach, describe, expect, it, vi} from 'vitest'
+import {createPinia, setActivePinia} from 'pinia'
+import {createDefaultWorkspace} from '../config/defaults'
+import {CONFIG_VERSION} from '../config/schema'
+import {ConfigImportError, serializeConfig} from '../config/serialization'
+import {useConfigStore} from './configStore'
 
 function createMemoryStorage(): Storage {
   const data = new Map<string, string>()
@@ -44,6 +44,20 @@ describe('configStore', () => {
     const second = useConfigStore()
     await second.load()
     expect(second.config.settings.theme).toBe('light')
+  })
+
+  it('loads an existing configuration without sync data and does not rewrite it', async () => {
+    vi.useFakeTimers()
+    const legacy = serializeConfig(useConfigStore().config)
+    expect(legacy).not.toContain('updatedAt')
+    localStorage.setItem('browser-starter.config', legacy)
+    setActivePinia(createPinia())
+    const store = useConfigStore()
+    await store.load()
+    await vi.advanceTimersByTimeAsync(1000)
+    vi.useRealTimers()
+    expect(localStorage.getItem('browser-starter.config')).toBe(legacy)
+    expect(localStorage.getItem('browser-starter.sync')).toBeNull()
   })
 
   it('falls back to defaults when the stored data is invalid', async () => {

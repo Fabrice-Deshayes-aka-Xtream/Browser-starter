@@ -19,6 +19,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:extension
+        env:
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
       - name: Package extensions
         run: |
           (cd build/chromium && zip -r "../../browser-starter-chromium-${GITHUB_REF_NAME}.zip" .)

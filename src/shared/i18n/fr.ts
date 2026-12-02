@@ -219,4 +219,36 @@ export default {
     language: 'Langue',
     importError: 'Échec de l’import :',
   },
+  sync: {
+    title: 'Synchronisation Google Drive',
+    description:
+      'Retrouvez les mêmes workspaces sur tous vos ordinateurs et navigateurs grâce à votre propre Google Drive. Les réglages (thème, langue) et le moteur de recherche par défaut restent propres à chaque navigateur.',
+    storageInfo:
+      'Les données sont stockées dans un dossier caché de votre Drive, accessible uniquement par cette extension. Votre mot de passe Google n’est jamais vu par l’extension.',
+    notConfigured: 'La synchronisation n’est pas disponible dans cette version (aucun client Google configuré).',
+    enable: 'Activer la synchronisation',
+    disable: 'Désactiver la synchronisation',
+    connectedAs: 'Connecté en tant que {email}',
+    syncNow: 'Synchroniser maintenant',
+    lastSync: 'Dernière synchro : {date}',
+    never: 'jamais',
+    syncing: 'Synchronisation…',
+    reauth: 'Reconnectez-vous pour reprendre la synchronisation.',
+    reconnect: 'Se reconnecter',
+    failed: 'La synchronisation a échoué.',
+    permissionDenied: 'L’autorisation de connexion avec Google a été refusée.',
+    wrongAccount: 'Veuillez vous connecter avec {email}.',
+    confirmDeletions:
+      '{count} workspaces ont été supprimés sur un autre appareil. Les supprimer ici aussi ? Annuler les conserve et les renvoie sur Drive.',
+    existingTitle: 'Données Google Drive existantes',
+    existingWarning:
+      'Votre Google Drive contient déjà {count} workspace(s). Remplacer écrase les workspaces de ce navigateur par ceux-ci ; fusionner conserve les vôtres et ajoute ceux de Drive.',
+    existingBackup: 'Une copie de vos workspaces actuels est conservée pour pouvoir les restaurer.',
+    replace: 'Remplacer par les données Drive',
+    merge: 'Fusionner les deux',
+    cancel: 'Annuler',
+    backupTitle: 'Vos anciens workspaces ont été sauvegardés avant le remplacement.',
+    restore: 'Les restaurer (désactive la synchro)',
+    dismissBackup: 'Ignorer',
+  },
 }

@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtuhJQK21uOuAnQl1PkjDF2vLAnvhjNPoXnL1H0jQGzfUvs65a8frzcoKoA4XNmURQETUzkcXdl+eu1tLINXSOhkSLgZcYPHoKcB8wG+TXjnE2bMs8Trcmh7SWdvS/CRuL6jrSuL5Zoo46+C2ikgQAi4RkuoxXSG1bj5RXfWuRml3s30V/Yfx6J4C42HIxXW8aOE+yWvvbvF5jVbnAcgFngeBF1kBju/DL6OnjhMzAzS2b37UUztEWK1iNbu8MuYr02KCIm2ikVrR/YfvmmMmLY1UAOLvnisfE+0b3WkxveWdG5oi7Tj1mrEof5QDc4Wna7PcbHrd+zjle603wkQyvwIDAQAB",
   "name": "Browser starter",
   "description": "A customizable start page with search, weather, news and bookmarks.",
   "icons": {
@@ -14,5 +15,10 @@
     "search",
     "geolocation"
   ],
-  "host_permissions": ["<all_urls>"]
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "optional_permissions": [
+    "identity"
+  ]
 }

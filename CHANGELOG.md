@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Optional Google Drive sync of the workspaces between computers and Chromium-based browsers, enabled from the settings. Additions, edits, deletions and ordering are synced in both
+  ways. Workspaces are stored in the private `appDataFolder` of the user's Drive. Theme, language and the default search engine stay local. Enabling it on a Drive that already
+  holds
+  workspaces asks whether to replace or merge, and keeps a restorable copy of the previous configuration. Nothing changes for users who do not enable it.
+- The `identity` permission, optional and requested only when enabling the sync.
+
+### Changed
+
+- Open new-tab pages now follow configuration changes written by another page.
+
 ## [1.3.6] - 2026-11-28
 
 ### Changed

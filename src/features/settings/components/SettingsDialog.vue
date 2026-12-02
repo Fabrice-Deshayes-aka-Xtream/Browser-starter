@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { useConfigStore } from '@/core/stores/configStore'
+import {useConfigStore} from '@/core/stores/configStore'
 import BaseDialog from '@/shared/components/BaseDialog.vue'
 import WorkspaceManager from '@/features/workspaces/components/WorkspaceManager.vue'
+import SyncSettings from './SyncSettings.vue'
 
 defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
@@ -30,6 +31,7 @@ const store = useConfigStore()
         </label>
       </div>
       <WorkspaceManager />
+      <SyncSettings/>
     </div>
   </BaseDialog>
 </template>

@@ -215,4 +215,36 @@ export default {
     language: 'Language',
     importError: 'Import failed:',
   },
+  sync: {
+    title: 'Google Drive sync',
+    description:
+      'Keep your workspaces identical on all your computers and browsers through your own Google Drive. Settings (theme, language) and the default search engine stay local to each browser.',
+    storageInfo:
+      'Data is stored in a hidden folder of your Drive that only this extension can access. Your Google password is never seen by the extension.',
+    notConfigured: 'Sync is not available in this build (no Google client configured).',
+    enable: 'Enable sync',
+    disable: 'Disable sync',
+    connectedAs: 'Connected as {email}',
+    syncNow: 'Sync now',
+    lastSync: 'Last sync: {date}',
+    never: 'never',
+    syncing: 'Syncing…',
+    reauth: 'Sign in again to resume syncing.',
+    reconnect: 'Sign in again',
+    failed: 'Sync failed.',
+    permissionDenied: 'The permission to sign in with Google was denied.',
+    wrongAccount: 'Please sign in with {email}.',
+    confirmDeletions:
+      '{count} workspaces were deleted on another device. Delete them here too? Cancel keeps them and sends them back.',
+    existingTitle: 'Existing Google Drive data',
+    existingWarning:
+      'Your Google Drive already holds {count} workspace(s). Replacing overwrites the workspaces of this browser with them; merging keeps yours and adds the ones from Drive.',
+    existingBackup: 'A copy of your current workspaces is kept so you can restore them.',
+    replace: 'Replace with Drive data',
+    merge: 'Merge both',
+    cancel: 'Cancel',
+    backupTitle: 'Your previous workspaces were saved before the replacement.',
+    restore: 'Restore them (disables sync)',
+    dismissBackup: 'Dismiss',
+  },
 }

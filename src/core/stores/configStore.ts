@@ -1,15 +1,15 @@
-import { defineStore } from 'pinia'
-import { computed, ref, watch } from 'vue'
-import { createDefaultConfig, createDefaultWorkspace, createId } from '../config/defaults'
-import { BROWSER_ENGINE_ID, DEFAULT_ENGINES } from '../config/defaultEngines'
+import {defineStore} from 'pinia'
+import {computed, ref, watch} from 'vue'
+import {createDefaultConfig, createDefaultWorkspace, createId} from '../config/defaults'
+import {BROWSER_ENGINE_ID, DEFAULT_ENGINES} from '../config/defaultEngines'
 import {
   parseConfig,
   parseWorkspace,
   serializeConfig,
   serializeWorkspace,
 } from '../config/serialization'
-import type { AppConfig, Workspace } from '../config/schema'
-import { getStorageAdapter } from '../storage/storageAdapter'
+import type {AppConfig, Workspace} from '../config/schema'
+import {getStorageAdapter} from '../storage/storageAdapter'
 
 const STORAGE_KEY = 'browser-starter.config'
 const SAVE_DEBOUNCE_MS = 300
@@ -31,6 +31,7 @@ export const useConfigStore = defineStore('config', () => {
   )
   const storage = getStorageAdapter()
   let saveTimer: ReturnType<typeof setTimeout> | undefined
+  let unsubscribe: (() => void) | undefined
 
   async function load() {
     const stored = await storage.get(STORAGE_KEY)
@@ -43,6 +44,38 @@ export const useConfigStore = defineStore('config', () => {
       }
     }
     loaded.value = true
+    if (unsubscribe) return
+    // Another new-tab page (or a sync run there) may rewrite the configuration: follow it.
+    unsubscribe = storage.subscribe(STORAGE_KEY, (value) => {
+      if (!value || value === serializeConfig(config.value)) return
+      try {
+        const incoming = parseConfig(value)
+        ensureBrowserEngine(incoming)
+        config.value = incoming
+      } catch (error) {
+        console.error('Ignoring invalid configuration written by another page', error)
+      }
+    })
+  }
+
+  /**
+   * Applies the workspaces resulting from a synchronization. The theme, the language and the
+   * default search engine of each workspace are untouched since they are local to the browser.
+   */
+  function applySyncedWorkspaces(workspaces: Workspace[]) {
+    if (workspaces.length === 0) return
+    const next = workspaces.map((w) => JSON.parse(JSON.stringify(w)) as Workspace)
+    config.value.workspaces = next
+    ensureBrowserEngine(config.value)
+    if (!next.some((w) => w.id === config.value.activeWorkspaceId)) {
+      config.value.activeWorkspaceId = next[0]!.id
+    }
+  }
+
+  /** Replaces the whole configuration, e.g. when restoring the backup made before enabling sync. */
+  function replaceConfig(next: AppConfig) {
+    ensureBrowserEngine(next)
+    config.value = next
   }
 
   function exportWorkspaceJson(id: string = config.value.activeWorkspaceId): string {
@@ -129,6 +162,8 @@ export const useConfigStore = defineStore('config', () => {
     workspace,
     loaded,
     load,
+    applySyncedWorkspaces,
+    replaceConfig,
     exportWorkspaceJson,
     findWorkspaceByName,
     importWorkspaceJson,

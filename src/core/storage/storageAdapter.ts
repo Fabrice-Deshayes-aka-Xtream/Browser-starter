@@ -5,6 +5,9 @@ export interface StorageAdapter {
   remove(key: string): Promise<void>
 
   keys(): Promise<string[]>
+
+  /** Notifies when the key is changed from another page of the extension (or tab). */
+  subscribe(key: string, listener: (value: string | null) => void): () => void
 }
 
 const hasExtensionStorage = () => typeof chrome !== 'undefined' && !!chrome.storage?.local
@@ -23,6 +26,15 @@ const extensionStorage: StorageAdapter = {
   async keys() {
     return Object.keys(await chrome.storage.local.get(null))
   },
+  subscribe(key, listener) {
+    const onChanged = (changes: Record<string, chrome.storage.StorageChange>, area: string) => {
+      if (area === 'local' && key in changes) {
+        listener((changes[key]!.newValue as string | undefined) ?? null)
+      }
+    }
+    chrome.storage.onChanged.addListener(onChanged)
+    return () => chrome.storage.onChanged.removeListener(onChanged)
+  },
 }
 
 const webStorage: StorageAdapter = {
@@ -37,6 +49,13 @@ const webStorage: StorageAdapter = {
   },
   async keys() {
     return Array.from({length: localStorage.length}, (_, i) => localStorage.key(i)!)
+  },
+  subscribe(key, listener) {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === key) listener(event.newValue)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
   },
 }
 

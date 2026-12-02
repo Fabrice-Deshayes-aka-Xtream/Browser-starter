@@ -135,6 +135,8 @@ export const columnSchema = z.object({
 export const workspaceSchema = z.object({
   id,
   name: z.string().trim().min(1),
+  /** Last modification time (ms), maintained only while Google Drive sync is enabled. */
+  updatedAt: z.number().optional(),
   search: z.object({
     defaultEngineId: id,
     engines: z.array(searchEngineSchema).min(1),

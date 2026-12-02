@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {onMounted, watch} from 'vue'
 import {useConfigStore} from '@/core/stores/configStore'
+import {useSyncStore} from '@/core/sync/useSyncStore'
 import {pruneCache} from '@/core/storage/cacheCleanup'
 import {i18n} from '@/shared/i18n'
 import {useEngineFavicons} from '@/features/search/useEngineFavicons'
@@ -12,9 +13,13 @@ import WorkspaceSwitcher from '@/features/workspaces/components/WorkspaceSwitche
 import SettingsButton from '@/features/settings/components/SettingsButton.vue'
 
 const store = useConfigStore()
+const sync = useSyncStore()
 useEngineFavicons()
 
-onMounted(() => store.load())
+onMounted(async () => {
+  await store.load()
+  await sync.init()
+})
 
 // Once per page load, after the config is known: drop caches no block refers to anymore.
 const stopPruning = watch(
