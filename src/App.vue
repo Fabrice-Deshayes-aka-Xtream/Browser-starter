@@ -69,6 +69,13 @@ watch(
   padding: 1.5rem 7.5rem 1.75rem;
 }
 
+/* Not enough room beside the search bar: the fixed buttons get their own row above it */
+@media (max-width: 920px) {
+  .top {
+    padding: 4.25rem 1rem 1.5rem;
+  }
+}
+
 .app {
   padding-bottom: 5rem;
 }
