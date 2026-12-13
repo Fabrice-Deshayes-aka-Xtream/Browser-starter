@@ -10,6 +10,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - On narrow screens, the search bar keeps its size and the workspace selector, info and settings buttons move to a row above it.
+- Updated dependencies:
+    - `simple-icons` 16.39.0 → 16.41.0
+    - `tldts` 7.6.4 → 7.6.8
+    - `vue` 3.5.46 → 3.5.47
+    - `vue-i18n` 11.4.25 → 11.5.0
+    - `@playwright/test` 1.65.2 → 1.66.0 (dev)
+    - `@types/chrome` 0.3.9 → 0.3.10 (dev)
+    - `@types/node` 26.6.11 → 26.6.12 (dev)
+    - `eslint` 10.16.0 → 10.17.0 (dev)
+    - `eslint-config-prettier` 10.1.9 → 10.2.0 (dev)
+    - `eslint-plugin-oxlint` 1.96.0 → 1.97.0 (dev)
+    - `jsdom` 31.0.1 → 31.3.0 (dev)
+    - `oxlint` 1.96.0 → 1.97.0 (dev)
+    - `prettier` 3.10.1 → 3.10.2 (dev)
+    - `vite` 8.4.1 → 8.4.2 (dev)
+    - `vue-tsc` 3.3.14 → 3.4.1 (dev)
 
 ## [1.4.0] - 2026-12-02
 
