@@ -11,21 +11,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On narrow screens, the search bar keeps its size and the workspace selector, info and settings buttons move to a row above it.
 - Updated dependencies:
+    - `pinia` 4.1.0 → 4.1.1
     - `simple-icons` 16.39.0 → 16.41.0
-    - `tldts` 7.6.4 → 7.6.8
-    - `vue` 3.5.46 → 3.5.47
-    - `vue-i18n` 11.4.25 → 11.5.0
-    - `@playwright/test` 1.65.2 → 1.66.0 (dev)
+    - `tldts` 7.6.4 → 7.6.10
+    - `vue` 3.5.46 → 3.5.48
+    - `vue-i18n` 11.4.25 → 11.5.3
+    - `@playwright/test` 1.65.2 → 1.66.1 (dev)
     - `@types/chrome` 0.3.9 → 0.3.10 (dev)
     - `@types/node` 26.6.11 → 26.6.12 (dev)
     - `eslint` 10.16.0 → 10.17.0 (dev)
     - `eslint-config-prettier` 10.1.9 → 10.2.0 (dev)
-    - `eslint-plugin-oxlint` 1.96.0 → 1.97.0 (dev)
+    - `eslint-plugin-oxlint` 1.96.0 → 1.98.0 (dev)
     - `jsdom` 31.0.1 → 31.3.0 (dev)
-    - `oxlint` 1.96.0 → 1.97.0 (dev)
-    - `prettier` 3.10.1 → 3.10.2 (dev)
-    - `vite` 8.4.1 → 8.4.2 (dev)
-    - `vue-tsc` 3.3.14 → 3.4.1 (dev)
+    - `oxlint` 1.96.0 → 1.98.0 (dev)
+    - `prettier` 3.10.1 → 3.10.3 (dev)
+    - `@vitejs/plugin-vue` 6.1.1 → 6.1.2 (dev)
+    - `eslint-plugin-playwright` 2.12.2 → 2.12.3 (dev)
+    - `eslint-plugin-vue` 10.13.0 → 10.14.0 (dev)
+    - `vite` 8.4.1 → 8.4.5 (dev)
+    - `vue-tsc` 3.3.14 → 3.4.4 (dev)
 
 ## [1.4.0] - 2026-12-02
 
@@ -41,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The workspaces description in the settings now mentions the Google Drive sync instead of saying workspaces are never synced.
 - Open new-tab pages now follow configuration changes written by another page.
 - Updated dependencies:
+    - `pinia` 4.1.0 → 4.1.1
     - `simple-icons` 16.38.1 → 16.39.0
     - `tldts` 7.6.2 → 7.6.4
     - `vue-i18n` 11.4.24 → 11.4.25
@@ -87,6 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   latter mode.
 - Weather block city search: the postal code is shown (when available) to tell apart cities with the same name.
 - Updated dependencies:
+    - `pinia` 4.1.0 → 4.1.1
     - `simple-icons` 16.37.0 → 16.38.1
     - `tldts` 7.4.19 → 7.5.5
     - `vue` 3.5.45 → 3.5.46
@@ -112,6 +118,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated dependencies:
+    - `pinia` 4.1.0 → 4.1.1
     - `simple-icons` 16.36.0 → 16.37.0
     - `oxlint` 1.90.0 → 1.93.0 (dev)
     - `eslint-plugin-oxlint` 1.90.0 → 1.93.0 (dev)
@@ -147,6 +154,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Minimum required Node.js version is now 24.19.2 (`engines` in `package.json`, enforced through `engine-strict` in `.npmrc`).
 - Updated dependencies:
     - `pinia` 4.0.3 → 4.1.0
+    - `pinia` 4.1.0 → 4.1.1
     - `simple-icons` 16.34.0 → 16.36.0
     - `tldts` 7.4.18 → 7.4.19
     - `vue` 3.5.43 → 3.5.44
